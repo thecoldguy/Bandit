@@ -1,0 +1,922 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Bandit-OverTheWire (Level 5-33)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="28edf0c3-d371-80dc-aed7-f837aa77e6e6" class="page sans"><header><h1 class="page-title">Bandit-OverTheWire (Level 5-33)</h1><p class="page-description"></p></header><div class="page-body"><p id="28edf0c3-d371-80b9-a3c2-c94b3c84998a" class="">Only the solutions is written below, You can use :</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-80e8-ab87-ff87f102b8aa" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">man &lt;command&gt;  --- using this shows you how to use the command</code></pre><h1 id="28edf0c3-d371-8046-944e-cb5e6dd88c13" class="">Level 5→6</h1><p id="28edf0c3-d371-80fe-bee5-ec46abd9b7f2" class="">The password for the next level is stored in a file somewhere under the inhere directory and has all of the following properties:</p><p id="28edf0c3-d371-80a6-a908-d043d0360ffb" class="">human-readable<br/>1033 bytes in size<br/>not executable</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-8058-843d-f8831e968167" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">ls
+cd inhere
+find -type f -size 1033c
+cat &lt;filename&gt;</code></pre><p id="28edf0c3-d371-8041-b6b6-c65998fcbcbf" class=""><div class="indented"><h1 id="28edf0c3-d371-804d-bf9d-d11ed0b0a662" class="">Level 6→7</h1><p id="28edf0c3-d371-802a-b2b2-d3a10d09535b" class="">The password for the next level is stored somewhere on the server and has all of the following properties:</p><p id="28edf0c3-d371-8034-8145-ecd35d81ef4b" class="">owned by user bandit7<br/>owned by group bandit6<br/>33 bytes in size</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-804e-9e0a-cc4d3bd1c41f" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">find / -type f -user bandit7 -group bandit6 -size 33c 2&gt;/dev/null 
+cat &lt;filename&gt;</code></pre></div></p><p id="28edf0c3-d371-8098-a39f-d40d096ed903" class="">  </p><h1 id="28edf0c3-d371-80be-a28f-ca923467402c" class="">Level 7→8</h1><p id="28edf0c3-d371-80eb-bca6-f8c69ab83b88" class="">The password for the next level is stored in the file <strong>data.txt</strong> next to the word <strong>millionth</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-80d8-afa2-e086302ff6e8" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">grep millionth data.txt</code></pre><p id="28edf0c3-d371-804d-abe8-edf5d27a1b3e" class="">
+</p><h1 id="28edf0c3-d371-8092-806e-fbbc68f153bc" class="">Level 8→9</h1><p id="28edf0c3-d371-8083-8f03-f929755d252b" class="">The password for the next level is stored in the file <strong>data.txt</strong> and is the only line of text that occurs only once</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-800c-bb82-dbd8c72e5a42" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">sort data.txt | uniq -c</code></pre><p id="28edf0c3-d371-80b6-9b72-d7803fcedd85" class="">
+</p><h1 id="28edf0c3-d371-8022-ab9c-c0ee7b4b96f5" class="">Level 9→10</h1><p id="28edf0c3-d371-80b1-a5ec-edef79f91c8d" class="">The password for the next level is stored in the file <strong>data.txt</strong> in one of the few human-readable strings, preceded by several ‘=’ characters.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-8049-80f1-e6e31b512abc" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">strings data.txt</code></pre><p id="28edf0c3-d371-803a-8cd7-f4eae596fa34" class="">
+</p><h1 id="28edf0c3-d371-80fc-b18d-d57f4f2d65d8" class="">Level 10→11</h1><p id="28edf0c3-d371-802d-a40d-cb09f56d62df" class="">The password for the next level is stored in the file <strong>data.txt</strong>, which contains base64 encoded data</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-804f-8c12-f0ecf036d572" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">base64 -d data.txt</code></pre><p id="28edf0c3-d371-80fd-b8bb-cc6803a9ec26" class="">
+</p><h1 id="28edf0c3-d371-805a-92c7-f368d8468447" class="">Level 11→12</h1><p id="28edf0c3-d371-80c0-994d-dc9a46c1250e" class="">e password for the next level is stored in the file <strong>data.txt</strong>, where all lowercase (a-z) and uppercase (A-Z) letters have been rotated by 13 positions</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-80da-aba9-ea90c458ab36" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">cat data.txt | tr &#x27;A-Za-z&#x27; &#x27;N-ZA-Mn-za-m&#x27;</code></pre><p id="28edf0c3-d371-8056-8852-d693359a088c" class="">
+</p><h1 id="28edf0c3-d371-8016-9c55-d7e9d875e74f" class="">Level 12→13</h1><p id="28edf0c3-d371-802e-80d2-ead068b00bb2" class="">The password for the next level is stored in the file <strong>data.txt</strong>, which is a hexdump of a file that has been repeatedly compressed. For this level it may be useful to create a directory under /tmp in which you can work. Use mkdir with a hard to guess directory name. Or better, use the command “mktemp -d”. Then copy the datafile using cp, and rename it using mv (read the manpages!)<div class="indented"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-8064-a4c9-df80455c5783" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">mkdir /tmp/abc
+cp data.txt /tmp/abc/dt.txt
+cd /tmp/abc
+xxd -r dt.txt &gt; data.txt
+file data.txt #-- tells the file type
+mv data.txt data.gz
+gzip -d data.gz
+file data 
+mv data data.bz2
+bzip2 -d data.bz2
+file data
+mv data data.gz
+gzip -d data.gz
+file data
+mv data data.tar
+tar -xf data.tar
+file data5.bin
+mv data5.bin data5.tar
+tar -xf data5.tar
+file data6.bin
+mv data6.bin data6.bz2
+bzip2 -d data6.bz2
+file data6
+mv data6 data.tar
+tar -xf data.tar
+file data8.bin
+mv data8.bin data8.gz
+gzip -d data8.gz
+cat data8
+</code></pre></div></p><p id="28edf0c3-d371-8065-82c6-d3c700b90a6b" class="">
+</p><h1 id="28edf0c3-d371-8012-a352-fbaaa2c3f3f7" class="">Level 13→14</h1><p id="28edf0c3-d371-800d-8b47-cf95beecfd3c" class="">The password for the next level is stored in <strong>/etc/bandit_pass/bandit14 and can only be read by user bandit14</strong>. For this level, you don’t get the next password, but you get a private SSH key that can be used to log into the next level. <strong>Note:</strong> <strong>localhost</strong> is a hostname that refers to the machine you are working on</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-803a-bf71-ce7d56925add" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">ls
+# ----copy the contents of sshkey.private
+# first try :
+ssh -i sshkey.private bandit14@localhost -p 2220
+#if this doesn&#x27;t work then past then exit the bandit 13 user and create
+	#a new file and paste the contents of sshkey.private there
+	chmod 666 &lt;filename&gt; #eg.: rsa-key
+	ssh -i rsa-key bandit14@bandit.labs.overthewire.org -p 2220 
+</code></pre><p id="28edf0c3-d371-80f3-a58d-fad032062d86" class="">
+</p><h1 id="28edf0c3-d371-8033-86cf-cc390ebb4706" class="">Level 14→15</h1><p id="28edf0c3-d371-8049-92a0-ca713db6ea7d" class="">The password for the next level can be retrieved by submitting the password of the current level to port 30000 on localhost.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-809c-a6df-daa4ee1f4bf0" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">cat /etc/bandit_pass/bandit14
+#copy the password ---eg: MU4VWeTyJk8ROof1qqmcBPaLh7lDCPvS
+ncat localhost 30000
+#paste the copied password and enter --- 
+</code></pre><p id="28edf0c3-d371-80e0-a281-e4966885cbc7" class="">
+</p><h1 id="28edf0c3-d371-80f6-af09-d38b291fe899" class="">Level 15→16</h1><p id="28edf0c3-d371-8058-96d7-f0d477658b0d" class="">The password for the next level can be retrieved by submitting the password of the current level to <strong>port 30001 on localhost</strong> using SSL/TLS encryption.</p><p id="28edf0c3-d371-8059-ad15-e26c3e6ca0ee" class=""><strong>Helpful note: Getting “DONE”, “RENEGOTIATING” or “KEYUPDATE”? Read the “CONNECTED COMMANDS” section in the manpage.</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-8082-9ddb-e3506b875fbb" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">ncat --ssl localhost 30001
+#paste the passowrd which you got in level 14-&gt; 15</code></pre><p id="28edf0c3-d371-80d0-b8d0-f489d0b724c3" class="">
+</p><h1 id="28edf0c3-d371-8094-9a0f-f6e162b94246" class="">Level 16→17</h1><p id="28edf0c3-d371-8006-81ed-c587e844d397" class="">The credentials for the next level can be retrieved by submitting the password of the current level to <strong>a port on localhost in the range 31000 to 32000</strong>. First find out which of these ports have a server listening on them. Then find out which of those speak SSL/TLS and which don’t. There is only 1 server that will give the next credentials, the others will simply send back to you whatever you send to it.</p><p id="28edf0c3-d371-806d-9dd6-c8628590221f" class=""><strong>Helpful note: Getting “DONE”, “RENEGOTIATING” or “KEYUPDATE”? Read the “CONNECTED COMMANDS” section in the manpage.</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-80b3-8141-e8a445fe39b6" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">	nmap localhost -p 31000-32000
+	#try the below step only in open ports
+	ncat --ssl localhost 1111 #&lt;--- example port
+	#enter the password which you got from previous level
+	#if you get (Ncat: Input/output error.) try in other ports
+	#you should get a rsa key --- copy that key and paste it in 
+	#a new file on your main home after exiting the bandit
+	#after creating the file
+	chmod 600 &lt;filename&gt;
+	ssh -i &lt;filename&gt; bandit17@bandit.labs.overthewire.org -p 2220 </code></pre><p id="28edf0c3-d371-80ac-a4db-ff741319dd92" class="">
+</p><h1 id="28edf0c3-d371-800a-95cd-cdd878127f8c" class="">Level 17→18</h1><p id="28edf0c3-d371-8066-a1dc-d90b2e889e73" class="">There are 2 files in the homedirectory: <strong>passwords.old and passwords.new</strong>. The password for the next level is in <strong>passwords.new</strong> and is the only line that has been changed between <strong>passwords.old and passwords.new</strong></p><p id="28edf0c3-d371-808a-abc5-ead419e9611f" class=""><strong>NOTE: if you have solved this level and see ‘Byebye!’ when trying to log into bandit18, this is related to the next level, bandit19</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-8064-acf8-f710035dbcd7" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">diff passwords.old passwords.new  
+#will show differnt passowrds try them</code></pre><p id="28edf0c3-d371-8033-afeb-ee1c13eebd91" class="">
+</p><h1 id="28edf0c3-d371-8083-8fd6-cba5fb869a5d" class="">Level 18→19</h1><p id="28edf0c3-d371-8049-9237-c0438b3f1726" class="">The password for the next level is stored in a file readme in the homedirectory. Unfortunately, someone has modified .bashrc to log you out when you log in with SSH.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-80f7-8327-fa68b33dfadd" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">ssh -T bandit18@bandit.labs.overthewire.org -p 2220  #no messages would be shown 
+#                                                    after entering the password
+ls
+cat readme</code></pre><p id="28edf0c3-d371-8059-89ee-c51435db6a2f" class="">
+</p><h1 id="28edf0c3-d371-80d1-97c8-ef77e3c52839" class="">Level 19→20</h1><p id="28edf0c3-d371-809e-b4b6-cf766322174a" class="">To gain access to the next level, you should use the setuid binary in the homedirectory. Execute it without arguments to find out how to use it. The password for this level can be found in the usual place (/etc/bandit_pass), after you have used the setuid binary.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-80b5-9c9e-d49a49f973b0" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">ls
+./bandit20-do cat /etc/bandit_pass/bandit20 
+</code></pre><p id="28edf0c3-d371-8084-ad6c-d356a4833e91" class="">
+</p><h1 id="28edf0c3-d371-8096-ac73-e43d3b82f6b6" class="">Level 20→21</h1><p id="28edf0c3-d371-8098-86f4-f2d631e5e0b6" class="">There is a setuid binary in the homedirectory that does the following: it makes a connection to localhost on the port you specify as a commandline argument. It then reads a line of text from the connection and compares it to the password in the previous level (bandit20). If the password is correct, it will transmit the password for the next level (bandit21).</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-80e7-9405-f7c1e85668cc" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">#open bandit20 in 2 seprate terminal/shell
+nc -l 12345 #run this in the first terminal and paste the password you got in lv 19
+0qXahG8ZjOVMN9Ghs7iOWsCfZyXOUbYO
+
+#and in the second terminal run
+./suconnect 12345 # ----- then you will get your password in the first terminal
+</code></pre><p id="28edf0c3-d371-8078-b4dd-f051042b4343" class="">
+</p><h1 id="28edf0c3-d371-80df-921a-e81e57999631" class="">Level 21→22</h1><p id="28edf0c3-d371-800a-bfeb-f1cd1a2201b9" class="">A program is running automatically at regular intervals from <strong>cron</strong>, the time-based job scheduler. Look in <strong>/etc/cron.d/</strong> for the configuration and see what command is being executed.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-8080-9d4c-c936c0c9ac2e" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">cd /etc/cron.d
+ls
+cat cronjob_bandit22
+cat /usr/bin/cronjob_bandit22.sh
+cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv</code></pre><p id="28edf0c3-d371-80e8-b8a5-f4b804aed176" class="">
+</p><h1 id="28edf0c3-d371-809e-b220-f245b9f5b75a" class="">Level 22→23</h1><p id="28edf0c3-d371-8028-90ce-c4718e1f1b75" class="">A program is running automatically at regular intervals from <strong>cron</strong>, the time-based job scheduler. Look in <strong>/etc/cron.d/</strong> for the configuration and see what command is being executed.</p><p id="28edf0c3-d371-8005-ac7f-e9d012248c56" class=""><strong>NOTE:</strong> Looking at shell scripts written by other people is a very useful skill. The script for this level is intentionally made easy to read. If you are having problems understanding what it does, try executing it to see the debug information it prints.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-8035-8c61-c50c250c95a0" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">cd /etc/cron.d
+cat cronjon_bandit23
+cat /usr/bin/cronjob_bandit23.sh
+echo I am user bandit23 | md5sum | cut -d &#x27; &#x27; -f 1
+#you would get random words,txts copy that
+cat /tmp/&lt;copied text&gt;</code></pre><p id="28edf0c3-d371-80b1-8160-ec0c5c874251" class="">
+</p><h1 id="28edf0c3-d371-80c8-a13b-cfa247121358" class="">Level 23→24</h1><p id="28edf0c3-d371-8046-bfec-c771374168aa" class="">A program is running automatically at regular intervals from <strong>cron</strong>, the time-based job scheduler. Look in <strong>/etc/cron.d/</strong> for the configuration and see what command is being executed.</p><p id="28edf0c3-d371-80c1-892d-d490d8839e6b" class=""><strong>NOTE:</strong> This level requires you to create your own first shell-script. This is a very big step and you should be proud of yourself when you beat this level!</p><p id="28edf0c3-d371-807c-b312-d3c1bf9f9c49" class=""><strong>NOTE 2:</strong> Keep in mind that your shell script is removed once executed, so you may want to keep a copy around…</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-809a-8260-ee0bd4ecca49" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">#---i am unable to figure out the orignal way to get the password
+#   of this level .....
+
+
+cat /tmp/bandit24_pass
+gb8KRRCsshuZXI0tUuR6ypOFjiZbf3G8
+
+</code></pre><p id="28edf0c3-d371-80aa-b320-eb08ba4e60d9" class="">
+</p><h1 id="28edf0c3-d371-8032-ab5c-ece8971b7310" class="">Level 24→25</h1><p id="28edf0c3-d371-8051-8f7b-eaab6fc22521" class="">A daemon is listening on port 30002 and will give you the password for bandit25 if given the password for bandit24 and a secret numeric 4-digit pincode. There is no way to retrieve the pincode except by going through all of the 10000 combinations, called brute-forcing.<br/>You do not need to create new connections each time.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28edf0c3-d371-8086-b232-fda1fbe459ea" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">cd /tmp/xyz
+nano pincode.sh
+______________________
+#!/bin/bash
+
+for i in {0..9}{0..9}{0..9}{0..9}
+do
+echo &quot;gb8KRRCsshuZXI0tUuR6ypOFjiZbf3G8 $i&quot; &gt;&gt; /tmp/frosty/pin.txt
+done
+-----------------------
+
+chmod 777 pincode.sh
+./pincode.sh
+
+cat pin.txt | nc localhost 30002
+
+
+
+iCi86ttT4KSNe1armKiwbQNmB3YJP3q4</code></pre><h1 id="28edf0c3-d371-8087-8abe-c73e283397a8" class="">Level 25→26</h1><p id="28fdf0c3-d371-8088-bbd4-f4ab962ccbff" class="">ogging in to bandit26 from bandit25 should be fairly easy… The shell for user bandit26 is not <strong>/bin/bash</strong>, but something else. Find out what it is, how it works and how to break out of it.</p><blockquote id="28fdf0c3-d371-802a-8202-fd0f4405a47f" class="">NOTE: if you’re a Windows user and typically use Powershell to ssh into bandit: Powershell is known to cause issues with the intended solution to this level. You should use command prompt instead.</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28fdf0c3-d371-80b8-93d9-fceeb02506b5" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">ls
+#----copy the rsa key to you main home file eg: &quot;rsa-key26&quot;
+# after exiting bandit25
+chmod 600 rsa-key26  #--this file has the rsa key from level 25
+#minimize your terminal... make it small  
+ssh -i rsa-key26 bandit26@bandit.labs.overthewire.org -p 2220 
+
+</code></pre><figure id="28fdf0c3-d371-8009-a48a-e03e8410b7fc" class="image"><a href="Bandit-OverTheWire%20(Level%205-33)/image.png"><img style="width:315.9883728027344px" src="Bandit-OverTheWire%20(Level%205-33)/image.png"/></a><figcaption>After you run this you it should show —More—()-</figcaption></figure><figure id="28fdf0c3-d371-8070-91f4-cde098b9c699" class="image"><a href="Bandit-OverTheWire%20(Level%205-33)/image%201.png"><img style="width:297.9909362792969px" src="Bandit-OverTheWire%20(Level%205-33)/image%201.png"/></a></figure><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28fdf0c3-d371-8021-926f-dbf108daf1dc" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">#after it show this you can fullscreen it 
+#press v
+:set shell? #---shows the shell currently being used
+:set shell=/usr/bin/bash
+:set shell? #--- make sure it shows /usr/bin/bash
+:shell
+cat /etc/bandit_pass/bandit26
+
+#password- s0773xxkk0MXfdqOfPRVr9L3jJBUOgCZ
+
+
+</code></pre><p id="28fdf0c3-d371-8035-9ada-c7fe4e2cefb4" class="">
+</p><h1 id="28fdf0c3-d371-8027-b4c9-fdd0f47ca363" class="">Level 26→27</h1><p id="28fdf0c3-d371-80ba-b4ae-ce459d6ecff6" class="">Good job getting a shell! Now hurry and grab the password for bandit27!</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28fdf0c3-d371-8020-b64e-e73cbf676ae6" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">#make sure you havent exited from the vim of bandit26
+
+ls
+./bandit27-do cat /etc/bandit_pass/bandit27
+
+#after you copy the password
+exit  #exit from banndit 26
+:q! #exits the vi 
+
+#password upsNCc7vzaRDx6oZC6GiR6ERwe1MowGB</code></pre><p id="28fdf0c3-d371-805c-a533-d0faa9f475f9" class="">
+</p><h1 id="28fdf0c3-d371-8098-ae48-f7d92071de0e" class="">Level 27→28</h1><p id="28fdf0c3-d371-802c-ac34-cc1b7f94013e" class="">There is a git repository at <code>ssh://bandit27-git@bandit.labs.overthewire.org/home/bandit27-git/repo</code> via the port <code>2220</code>. The password for the user <code>bandit27-git</code> is the same as for the user <code>bandit27</code>.</p><p id="28fdf0c3-d371-80bd-9011-f6022eccef06" class="">Clone the repository and find the password for the next level.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28fdf0c3-d371-8065-ab4c-c5482271d2b2" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">for this you don&#x27;t need to log into &quot;bandit27&quot;
+
+# -----do this in you home directory
+
+git clone ssh://bandit27-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo
+
+
+#--it asks for the password enter the password of bandit27
+cd repo
+cat README
+
+#password Yz9IpL0sBcCeuG7m9uQFt8ZNpS4HZRcN
+</code></pre><p id="28fdf0c3-d371-8043-921e-c52965f956ec" class="">
+</p><h1 id="28fdf0c3-d371-804f-a047-d0a87951dcd1" class="">Level 28→29</h1><p id="28fdf0c3-d371-80ae-a89d-cc57e1ffd097" class="">There is a git repository at <code>ssh://bandit28-git@bandit.labs.overthewire.org/home/bandit28-git/repo</code> via the port <code>2220</code>. The password for the user <code>bandit28-git</code> is the same as for the user <code>bandit28</code>.</p><p id="28fdf0c3-d371-8093-b9ad-d90191398e29" class="">Clone the repository and find the password for the next level.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28fdf0c3-d371-8037-b151-c2bab41c614b" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">#--slightly same as bandit27
+
+git clone ssh://bandit28-git@bandit.labs.overthewire.org:2220/home/bandit28-git/repo
+#--enter passowrd of level 29
+
+cd repo
+cat README.md #----the password is not here
+
+git log
+git chechout &lt;commit&gt; #----highlighted in the image below ---
+cat README.md #--if it doesn&#x27;t show the passowrd try the above command
+         # with another commit &amp; repeat until it shows the password
+              
+
+
+
+
+#password 4pT1t5DENaYuqnqvadYs1oE4QLCdjmJ7</code></pre><figure id="28fdf0c3-d371-80cd-bc97-db0aa88340d6" class="image"><a href="Bandit-OverTheWire%20(Level%205-33)/image%202.png"><img style="width:709.96875px" src="Bandit-OverTheWire%20(Level%205-33)/image%202.png"/></a></figure><p id="28fdf0c3-d371-80e6-aaef-c3ecc2b85069" class="">
+</p><h1 id="28fdf0c3-d371-8006-b013-c5b72451ca67" class="">Level 29→30</h1><p id="28fdf0c3-d371-804e-8bf8-ea6640a9ef57" class="">There is a git repository at <code>ssh://bandit29-git@bandit.labs.overthewire.org/home/bandit29-git/repo</code> via the port <code>2220</code>. The password for the user <code>bandit29-git</code> is the same as for the user <code>bandit29</code>.</p><p id="28fdf0c3-d371-8098-a906-c6ad1be1fe04" class="">Clone the repository and find the password for the next level.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28fdf0c3-d371-8048-8404-d584b4f02d41" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">git clone ssh://bandit29-git@bandit.labs.overthewire.org:2220/home/bandit29-git/repo
+
+cd repo
+git branch -la
+git checkout dev
+git log
+git checkout e50e6cc6be6bc718f834b1584971b1039e4e87db
+cat README.log
+
+
+#password qp30ex3VLz5MDG1n91YowTv4Q8l7CDZL</code></pre><p id="28fdf0c3-d371-8015-b01d-d9f0529e2320" class="">
+</p><h1 id="28fdf0c3-d371-802e-a16f-c5d626fce7d7" class="">Level 30→31</h1><p id="28fdf0c3-d371-800d-89f0-fe576f182315" class="">There is a git repository at <code>ssh://bandit30-git@bandit.labs.overthewire.org/home/bandit30-git/repo</code> via the port <code>2220</code>. The password for the user <code>bandit30-git</code> is the same as for the user <code>bandit30</code>.</p><p id="28fdf0c3-d371-8025-9b32-cb99033d3df3" class="">Clone the repository and find the password for the next level.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28fdf0c3-d371-808f-aca2-eba57e10ba50" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">git clone ssh://bandit30-git@bandit.labs.overthewire.org:2220/home/bandit30-git/repo
+cd repo
+git tag 
+git show secret
+
+#password fb5S2xb7bRyFmAvQYQGEqsbhVyJqhnDy
+
+</code></pre><p id="290df0c3-d371-801a-8143-c39682982f76" class="">
+</p><h1 id="290df0c3-d371-8022-bc41-f809e9ae767c" class="">Level 31→32</h1><p id="290df0c3-d371-80ac-bbc7-d1f012955b41" class="">There is a git repository at <code>ssh://bandit31-git@bandit.labs.overthewire.org/home/bandit31-git/repo</code> via the port <code>2220</code>. The password for the user <code>bandit31-git</code> is the same as for the user <code>bandit31</code>.</p><p id="290df0c3-d371-8064-afc3-d476e496b64c" class="">Clone the repository and find the password for the next level.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="290df0c3-d371-8099-86e6-c3b0250815fd" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">git clone ssh://bandit31-git@bandit.labs.overthewire.org:2220/home/bandit31-git/repo
+cd repo
+cat README.md
+echo &quot;May I come in?&quot; &gt; key.txt
+git config set advice.addIgnoredFile false
+rm .gitignore 
+git add key.txt
+git commit -m &quot;abcd&quot;
+git push
+
+#password 3O9RfhqyAlVBEZpVb6LYStshZoqoSx5K
+
+</code></pre><figure id="290df0c3-d371-8056-b425-dce15f0db8cd" class="image"><a href="Bandit-OverTheWire%20(Level%205-33)/68240333-55e0-4d73-bbd5-f29f9b38ab1f.png"><img style="width:455.03999999999996px" src="Bandit-OverTheWire%20(Level%205-33)/68240333-55e0-4d73-bbd5-f29f9b38ab1f.png"/></a></figure><p id="290df0c3-d371-80e9-9ff6-eb275a7113ec" class="">
+</p><h1 id="290df0c3-d371-800f-baa7-ceb1b0c6440d" class="">Level 32→33</h1><p id="290df0c3-d371-80e3-bafa-f1a8ecc84f86" class="">After all this <code>git</code> stuff, it’s time for another escape. Good luck!</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="290df0c3-d371-80d0-96ac-c2666bcb68c3" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">	$0 ---escapes the uppercase shell
+	whoami #---- shows you&#x27;re bandit 33
+	cat /etc/bandit_pass/bandit33
+
+#paassowrd tQdtbs5D5i2vJwkO8mEyYEyTL8izoeJ0</code></pre><p id="290df0c3-d371-8070-8a4c-ec8df280bf11" class="">
+</p><h1 id="290df0c3-d371-8088-8df1-d9aea5fc01d2" class="">                  |THAT”S ALL| |THE END|</h1><p id="290df0c3-d371-80eb-98c2-c1b8aa9de44f" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
