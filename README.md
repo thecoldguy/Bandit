@@ -1,3 +1,3 @@
 # URL for the note
 ```
-https://thecoldguy.github.io/Bandit/
+https://astrix0x.github.io/Bandit/
